@@ -41,7 +41,7 @@ jobs:
           remote_path: ${{ secrets.VPS_PATH }}     # ДОЛЖЕН = DocumentRoot (напр., /var/www/webapp.ribas.botsband-dev.com)
           delete_remote_files: true                # чистим старые файлы
 
-      # === Пост-команды: права + reload Apache по паролю ===
+      # === Пост-команды: права + reload Nginx по паролю ===
       - name: Post-deploy (permissions + apache reload)
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -55,4 +55,4 @@ jobs:
             sudo chown -R $USER:www-data "$DIR"
             sudo find "$DIR" -type d -exec chmod 775 {} \;
             sudo find "$DIR" -type f -exec chmod 664 {} \;
-            sudo systemctl reload apache2
+            sudo systemctl reload nginx
