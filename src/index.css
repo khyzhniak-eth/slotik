@@ -1,0 +1,486 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@layer utilities {
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background-color: #ffffff;
+    /* Дополнительная защита от зума */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    /* Отключаем выделение */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    -webkit-user-select: auto;
+    -moz-user-select: auto;
+    -ms-user-select: auto;
+    user-select: auto;
+  }
+
+  .event-card-orange {
+    border-radius: 1rem;
+    border: 2px solid #ff5e2c;
+    background: rgba(255, 94, 44, 0.12);
+  }
+
+  .google-calendar-card {
+    border-radius: 1rem;
+    border: 2px solid #ff5e2c;
+    background: #ffffff;
+  }
+
+  .primary-google-calendar-card {
+    border-radius: 1rem;
+    border: 2px solid #ff5e2c;
+    background: rgba(255, 94, 44, 0.12);
+  }
+
+  .event-card-blue {
+    border-radius: 1rem;
+    border: 2px solid #6f6bf2;
+    background: rgba(111, 107, 242, 0.12);
+  }
+
+  .event-card-green {
+    border-radius: 1rem;
+    border: 2px solid #65a8a6;
+    background: #edf5f4;
+  }
+
+  .event-card-light-orange {
+    border-radius: 1rem;
+    border: 2px solid #f58e3d;
+    background: #f58e3d1f;
+  }
+
+  .bg-orange-gradient {
+    background: linear-gradient(180deg, #ff5e2c 0%, #f58e3d 100%);
+  }
+
+  .bg-gray-gradient {
+    background: linear-gradient(180deg, #979797 0%, #c1c1c1 100%);
+  }
+
+  .bg-orange {
+    background: #ff5e2c;
+  }
+
+  .border-orange-xl {
+    border: 2px solid #ff5e2c;
+    background: white;
+  }
+
+  .border-orange-sm {
+    border: 1px solid #ff5e2c;
+    background: white;
+  }
+
+  .border-light-orange-sm {
+    border-radius: 1rem;
+    border: 0.0625rem solid #ffeae3;
+    background: white;
+  }
+
+  .border-orange > * {
+    transform: scale(0.8);
+  }
+
+  .text-orange {
+    color: #ff5e2c;
+  }
+
+  .text-gray {
+    color: #b4b4b4;
+  }
+
+  .bg-header {
+    background: linear-gradient(90deg, #ff5e2c 0%, #f58e3d 100%);
+  }
+
+  .border-orange-gradient {
+    position: relative;
+    background: linear-gradient(180deg, #ff5e2c 0%, #f58e3d 100%);
+    border-radius: 1.3175rem;
+    padding: 1px;
+  }
+
+  .border-orange-gradient > * {
+    background: white;
+    border-radius: calc(1.3175rem - 1px);
+    width: 100%;
+    height: 100%;
+  }
+
+  .text-montserrat-semibold-3xl {
+    font-family: Montserrat;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  .text-montserrat-semibold-2xl {
+    font-family: Montserrat;
+    font-size: 1.5rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+  .text-montserrat-semibold-xl {
+    font-family: Montserrat;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+  .text-montserrat-semibold-base {
+    text-align: center;
+    font-family: Montserrat;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+  .text-montserrat-medium-xl {
+    font-family: Montserrat;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .text-montserrat-medium-4xl {
+    font-family: Montserrat;
+    font-size: 2.5rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .text-montserrat-medium-base {
+    font-family: Montserrat;
+    font-size: 0.9375rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .text-montserrat-normal-base {
+    font-family: Montserrat;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .text-montserrat-normal-2base {
+    font-family: Montserrat;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .text-montserrat-semibold-base {
+    text-align: center;
+    font-family: Montserrat;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+  }
+
+  .text-montserrat-normal-base {
+    text-align: center;
+    font-family: Montserrat;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .text-montserrat-normal-sm {
+    text-align: center;
+    font-family: Montserrat;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .text-montserrat-normal-xs {
+    text-align: center;
+    font-family: Montserrat;
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .inter-700 {
+    font-family: Inter;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+
+  .text-inter-medium-sm {
+    font-family: Inter;
+    font-size: 0.9375rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .text-inter-medium-sm-v2 {
+    font-family: Inter;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+  }
+
+  .text-inter-normal-base {
+    font-family: Inter;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .text-inter-normal-sm {
+    font-family: Inter;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .inter-400 {
+    font-family: Inter;
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  .inter-400-underline {
+    font-family: Inter;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+  }
+
+  .text-inter-medium-sm-underline {
+    font-family: Inter;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+  }
+
+  .text-inter-normal-sm-underline {
+    font-family: Inter;
+    font-size: 0.875rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-skip-ink: none;
+    text-decoration-thickness: auto;
+    text-underline-offset: auto;
+    text-underline-position: from-font;
+  }
+
+  .toaster {
+    z-index: 9999;
+  }
+
+  .toast {
+    border-radius: 1rem;
+    font-family: Inter;
+    font-size: 0.875rem;
+    padding: 1rem;
+  }
+
+  .toast[data-type="success"] {
+    border: 2px solid #22c55e;
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+  }
+
+  .toast[data-type="error"] {
+    border: 2px solid #ef4444;
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+  }
+
+  .toast[data-type="warning"] {
+    border: 2px solid #f59e0b;
+    background: rgba(245, 158, 11, 0.12);
+    color: #f59e0b;
+  }
+
+  .toast[data-type="info"] {
+    border: 2px solid #3b82f6;
+    background: rgba(59, 130, 246, 0.12);
+    color: #3b82f6;
+  }
+
+  /* Переопределяем стандартные стили Sonner */
+  [data-sonner-toaster] [data-sonner-toast] {
+    background: white !important;
+    border: 1px solid #ff5e2c !important;
+    color: #ff5e2c !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
+    font-family: Inter !important;
+    font-size: 1rem !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+    line-height: normal !important;
+  }
+
+  [data-sonner-toaster] [data-sonner-toast] [data-description] {
+    color: #b4b4b4 !important;
+    font-family: Inter !important;
+    font-size: 0.875rem !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    line-height: normal !important;
+  }
+
+  [data-sonner-toaster] [data-sonner-toast] [data-button] {
+    background: #ff5e2c !important;
+    color: white !important;
+    font-family: Inter !important;
+    font-size: 0.875rem !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+    line-height: normal !important;
+    border-radius: 0.5rem !important;
+  }
+
+  /* Дополнительные стили для отключения выделения и зума */
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  /* Отключаем перетаскивание изображений */
+  img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    pointer-events: none;
+  }
+
+  /* Разрешаем клики на интерактивных элементах */
+  button,
+  a,
+  [role="button"],
+  input,
+  textarea {
+    pointer-events: auto;
+  }
+
+  /* Стили для placeholder текста */
+  :-ms-input-placeholder {
+    color: #b7b7ba;
+    font-family: Inter;
+    font-size: 0.8125rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  /* Класс для обычного текста полей ввода */
+  .text-input {
+    color: #000000;
+    font-family: Inter;
+    font-size: 0.8125rem;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+
+  /* Убираем синие выделения при фокусе */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* Убираем выделение для всех интерактивных элементов */
+  input,
+  textarea,
+  select,
+  button {
+    outline: none;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  button:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+}
