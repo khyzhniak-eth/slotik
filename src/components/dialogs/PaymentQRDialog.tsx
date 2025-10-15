@@ -8,7 +8,7 @@ interface PaymentQRDialogProps {
   qrLink: string;
   paymentId: string;
   onClose?: () => void;
-  onPaymentSuccess?: () => void;
+  onPaymentSuccess?: (paymentData?: any) => void;
   refetchUser?: () => Promise<void>;
 }
 
@@ -61,7 +61,7 @@ export default function PaymentQRDialog({
             if (refetchUser) {
               await refetchUser();
             }
-            onPaymentSuccess?.();
+            onPaymentSuccess?.(transaction);
           }, 300);
         } else if (transaction.status === "CANCELLED") {
           handleClose();

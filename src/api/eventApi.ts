@@ -72,7 +72,7 @@ export const eventApi = {
     eventData: CreateEventRequest
   ): Promise<CreateEventResponse> {
     const response = await fetch(
-      `${API_CONFIG.EVENT_API_URL}${API_CONFIG.ENDPOINTS.EVENT_CREATE}`,
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.EVENT_CREATE}`,
       {
         method: "POST",
         headers: {
@@ -91,7 +91,7 @@ export const eventApi = {
 
   async getAllEvents(telegramId: number): Promise<GetEventsResponse> {
     const response = await fetch(
-      `${API_CONFIG.EVENT_API_URL}${API_CONFIG.ENDPOINTS.EVENT_GET_ALL}?telegramId=${telegramId}`,
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.EVENT_GET_ALL}?telegramId=${telegramId}`,
       {
         method: "GET",
         headers: {
@@ -109,7 +109,7 @@ export const eventApi = {
 
   async getEventById(eventId: string): Promise<GetEventResponse> {
     const response = await fetch(
-      `${API_CONFIG.EVENT_API_URL}${API_CONFIG.ENDPOINTS.EVENT_GET}/${eventId}`,
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.EVENT_GET}/${eventId}`,
       {
         method: "GET",
         headers: {
@@ -130,7 +130,7 @@ export const eventApi = {
     telegramId: number
   ): Promise<DeleteEventResponse> {
     const response = await fetch(
-      `${API_CONFIG.EVENT_API_URL}${API_CONFIG.ENDPOINTS.EVENT_DELETE}/${eventId}?telegramId=${telegramId}`,
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.EVENT_DELETE}/${eventId}?telegramId=${telegramId}`,
       {
         method: "DELETE",
         headers: {
@@ -152,7 +152,7 @@ export const eventApi = {
     eventData: UpdateEventRequest
   ): Promise<UpdateEventResponse> {
     const response = await fetch(
-      `${API_CONFIG.EVENT_API_URL}${API_CONFIG.ENDPOINTS.EVENT_UPDATE}/${eventId}?telegramId=${telegramId}`,
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.EVENT_UPDATE}/${eventId}?telegramId=${telegramId}`,
       {
         method: "PUT",
         headers: {

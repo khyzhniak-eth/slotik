@@ -56,7 +56,7 @@ export default function EventCard({
           {event.name}
         </h3>
         <div className="text-montserrat-semibold-3xl text-orange whitespace-nowrap">
-          Price: {event.price === 0 ? "Free" : `$${event.price}`}
+          {event.price === 0 ? "Free" : `$${event.price}`}
         </div>
       </div>
 

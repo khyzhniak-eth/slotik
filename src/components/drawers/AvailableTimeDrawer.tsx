@@ -123,7 +123,7 @@ export default function AvailableTimeDrawer({
     if (drawerOpen && user?.availability) {
       const convertedSchedule = convertApiToSchedule(user.availability);
       setSchedule(convertedSchedule);
-      setAnimationKey((prev) => prev + 1); // Запускаем анимацию при открытии
+      setAnimationKey((prev) => prev + 1);
     }
   }, [drawerOpen, user?.availability]);
 
@@ -178,17 +178,23 @@ export default function AvailableTimeDrawer({
   };
 
   const handleReset = async () => {
-    if (!user?.telegramId) {
-      toast.error("User not found");
+    if (!user?.googleAccounts) {
+      toast.error("No Google accounts found");
+      return;
+    }
+
+    const primaryAccount = user.googleAccounts.find(
+      (account) => account.isPrimary
+    );
+    if (!primaryAccount) {
+      toast.error("No primary Google account found");
       return;
     }
 
     setIsResetting(true);
 
     try {
-      const response = await profileApi.resetAvailability(
-        user.telegramId.toString()
-      );
+      const response = await profileApi.resetAvailability(primaryAccount.id);
 
       if (response.error) {
         toast.error(response.message || "Failed to reset availability");
@@ -210,8 +216,16 @@ export default function AvailableTimeDrawer({
   };
 
   const handleSave = async () => {
-    if (!user?.telegramId) {
-      toast.error("User not found");
+    if (!user?.googleAccounts) {
+      toast.error("No Google accounts found");
+      return;
+    }
+
+    const primaryAccount = user.googleAccounts.find(
+      (account) => account.isPrimary
+    );
+    if (!primaryAccount) {
+      toast.error("No primary Google account found");
       return;
     }
 
@@ -243,7 +257,7 @@ export default function AvailableTimeDrawer({
       };
 
       const response = await profileApi.updateAvailability(
-        user.telegramId.toString(),
+        primaryAccount.id,
         apiFormat
       );
 

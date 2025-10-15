@@ -1,6 +1,5 @@
 export const API_CONFIG = {
   BASE_URL: import.meta.env.VITE_API_URL || "http://localhost:3000",
-  EVENT_API_URL: "https://bookslotikapi.it.com",
   ENDPOINTS: {
     PROFILE: "/api/profile",
     AUTH_OAUTH: "/api/auth/oauth",

@@ -67,7 +67,7 @@ export interface GetBookingByIdResponse {
 export const bookingApi = {
   async getAvailableSlots(eventId: string): Promise<GetAvailableSlotsResponse> {
     const response = await fetch(
-      `${API_CONFIG.EVENT_API_URL}${API_CONFIG.ENDPOINTS.BOOKING_AVAILABLE_SLOTS}?eventId=${eventId}`,
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.BOOKING_AVAILABLE_SLOTS}?eventId=${eventId}`,
       {
         method: "GET",
         headers: {
@@ -87,7 +87,7 @@ export const bookingApi = {
     bookingData: CreateBookingRequest
   ): Promise<CreateBookingResponse> {
     const response = await fetch(
-      `${API_CONFIG.EVENT_API_URL}${API_CONFIG.ENDPOINTS.BOOKING_CREATE}`,
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.BOOKING_CREATE}`,
       {
         method: "POST",
         headers: {
@@ -107,7 +107,7 @@ export const bookingApi = {
 
   async getAllBookings(telegramId: number): Promise<GetAllBookingsResponse> {
     const response = await fetch(
-      `${API_CONFIG.EVENT_API_URL}/api/booking/all?telegramId=${telegramId}`,
+      `${API_CONFIG.BASE_URL}/api/booking/all?telegramId=${telegramId}`,
       {
         method: "GET",
         headers: {
@@ -125,7 +125,7 @@ export const bookingApi = {
 
   async getBookingById(id: string): Promise<GetBookingByIdResponse> {
     const response = await fetch(
-      `${API_CONFIG.EVENT_API_URL}${API_CONFIG.ENDPOINTS.BOOKING_GET_BY_ID}/${id}`,
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.BOOKING_GET_BY_ID}/${id}`,
       {
         method: "GET",
         headers: {

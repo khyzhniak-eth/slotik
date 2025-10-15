@@ -27,6 +27,7 @@ export default function CreateEventPage() {
   >();
   const [description, setDescription] = useState("");
   const [isDescriptionFocused, setIsDescriptionFocused] = useState(false);
+  const [isInputFocused, setIsInputFocused] = useState(false);
   const [showDurationDialog, setShowDurationDialog] = useState(false);
   const [showDateRangeDialog, setShowDateRangeDialog] = useState(false);
   const [showEventTypeDialog, setShowEventTypeDialog] = useState(true);
@@ -85,14 +86,15 @@ export default function CreateEventPage() {
     try {
       const durationMinutes = parseInt(duration.replace(" min", ""));
 
-      const startDateTime = new Date(selectedDateRange.from!);
-      startDateTime.setUTCHours(0, 0, 0, 0);
+      const formatDate = (date: Date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      };
 
-      const endDateTime = new Date(selectedDateRange.to!);
-      endDateTime.setUTCHours(23, 59, 59, 999);
-
-      const startDate = startDateTime.toISOString();
-      const endDate = endDateTime.toISOString();
+      const startDate = `${formatDate(selectedDateRange.from!)}T00:00:00`;
+      const endDate = `${formatDate(selectedDateRange.to!)}T23:59:59.999`;
 
       const primaryCalendar = user?.googleAccounts?.find(
         (account) => account.isPrimary
@@ -104,10 +106,9 @@ export default function CreateEventPage() {
         return;
       }
 
-      // Get receiver public key from user's wallet
       const receiverPublicKey = user?.wallet?.publicKey;
 
-      if (!receiverPublicKey) {
+      if (isPaidEvent && !receiverPublicKey) {
         window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error");
         toast.error("Wallet not connected");
         return;
@@ -120,7 +121,7 @@ export default function CreateEventPage() {
         startDate,
         endDate,
         durationMinutes,
-        receiverPublicKey,
+        receiverPublicKey: receiverPublicKey || "",
         price: isPaidEvent ? parseFloat(price) : 0,
         comment: description,
         calendarId,
@@ -171,7 +172,9 @@ export default function CreateEventPage() {
         duration={0.15}
         animation="blur"
         className={`px-5 ${
-          isDescriptionFocused && isMobile ? "pb-104" : "pb-32"
+          (isDescriptionFocused || isInputFocused) && isMobile
+            ? "pb-104"
+            : "pb-32"
         }`}
       >
         <div className="mb-8">
@@ -191,6 +194,8 @@ export default function CreateEventPage() {
                 className="w-full bg-white border-orange-sm rounded-[1rem] px-4 py-3 text-input"
                 placeholder="Enter event name"
                 enterKeyHint="done"
+                onFocus={() => setIsInputFocused(true)}
+                onBlur={() => setIsInputFocused(false)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.currentTarget.blur();
@@ -250,6 +255,8 @@ export default function CreateEventPage() {
                       className="w-full bg-white border-orange-sm rounded-[1rem] px-4 py-3 pl-7 text-input"
                       placeholder="0.00"
                       enterKeyHint="done"
+                      onFocus={() => setIsInputFocused(true)}
+                      onBlur={() => setIsInputFocused(false)}
                       onKeyDown={(e) => {
                         if (e.key === "Enter") {
                           e.currentTarget.blur();
@@ -317,25 +324,27 @@ export default function CreateEventPage() {
         </div>
       </AnimatedContainer>
 
-      <div className="fixed bottom-4 left-0 right-0 px-5 py-4">
-        <div className="flex gap-3">
-          <Button
-            variant="outlined"
-            className="flex-1"
-            onClick={() => navigate(-1)}
-          >
-            Back
-          </Button>
-          <Button
-            variant="filled"
-            className="flex-1"
-            onClick={handleCreateEvent}
-            disabled={isCreating}
-          >
-            {isCreating ? <SplitText text="Creating..." /> : "Create"}
-          </Button>
+      {!((isDescriptionFocused || isInputFocused) && isMobile) && (
+        <div className="fixed bottom-4 left-0 right-0 px-5 py-4">
+          <div className="flex gap-3">
+            <Button
+              variant="outlined"
+              className="flex-1"
+              onClick={() => navigate(-1)}
+            >
+              Back
+            </Button>
+            <Button
+              variant="filled"
+              className="flex-1"
+              onClick={handleCreateEvent}
+              disabled={isCreating}
+            >
+              {isCreating ? <SplitText text="Creating..." /> : "Create"}
+            </Button>
+          </div>
         </div>
-      </div>
+      )}
 
       {showDurationDialog && (
         <DurationDialog

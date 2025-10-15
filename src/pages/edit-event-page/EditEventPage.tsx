@@ -28,6 +28,7 @@ export default function EditEventPage() {
   >();
   const [description, setDescription] = useState("");
   const [isDescriptionFocused, setIsDescriptionFocused] = useState(false);
+  const [isInputFocused, setIsInputFocused] = useState(false);
   const [showDurationDialog, setShowDurationDialog] = useState(false);
   const [showDateRangeDialog, setShowDateRangeDialog] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
@@ -91,12 +92,31 @@ export default function EditEventPage() {
       return;
     }
 
+    if (isPaidEvent && !user?.wallet?.publicKey) {
+      window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error");
+      toast.error("Wallet not connected");
+      return;
+    }
+
     const durationInMinutes = parseInt(duration.replace(" min", ""));
+
+    // Format dates as YYYY-MM-DD without timezone conversion
+    const formatDate = (date: Date) => {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    };
+
+    const startDate = `${formatDate(selectedDateRange.from)}T00:00:00`;
+    const endDate = `${formatDate(
+      selectedDateRange.to || selectedDateRange.from
+    )}T23:59:59.999`;
 
     const eventData: UpdateEventRequest = {
       name: eventName,
-      startDate: selectedDateRange.from.toISOString(),
-      endDate: (selectedDateRange.to || selectedDateRange.from).toISOString(),
+      startDate,
+      endDate,
       durationMinutes: durationInMinutes,
       price: isPaidEvent ? parseFloat(price) || 0 : 0,
       comment: description,
@@ -156,7 +176,9 @@ export default function EditEventPage() {
         duration={0.15}
         animation="blur"
         className={`px-5 ${
-          isDescriptionFocused && isMobile ? "pb-104" : "pb-32"
+          (isDescriptionFocused || isInputFocused) && isMobile
+            ? "pb-104"
+            : "pb-32"
         }`}
       >
         <div className="mb-8">
@@ -176,6 +198,8 @@ export default function EditEventPage() {
                 className="w-full bg-white border-orange-sm rounded-[1rem] px-4 py-3 text-input"
                 placeholder="Enter event name"
                 enterKeyHint="done"
+                onFocus={() => setIsInputFocused(true)}
+                onBlur={() => setIsInputFocused(false)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.currentTarget.blur();
@@ -235,6 +259,8 @@ export default function EditEventPage() {
                       className="w-full bg-white border-orange-sm rounded-[1rem] px-4 py-3 pl-7 text-input"
                       placeholder="0.00"
                       enterKeyHint="done"
+                      onFocus={() => setIsInputFocused(true)}
+                      onBlur={() => setIsInputFocused(false)}
                       onKeyDown={(e) => {
                         if (e.key === "Enter") {
                           e.currentTarget.blur();
@@ -302,25 +328,27 @@ export default function EditEventPage() {
         </div>
       </AnimatedContainer>
 
-      <div className="fixed bottom-4 left-0 right-0 px-5 py-4">
-        <div className="flex gap-3">
-          <Button
-            variant="outlined"
-            className="flex-1"
-            onClick={() => navigate("/webapp/events")}
-          >
-            Back
-          </Button>
-          <Button
-            variant="filled"
-            className="flex-1"
-            onClick={handleUpdateEvent}
-            disabled={isUpdating}
-          >
-            {isUpdating ? <SplitText text="Updating..." /> : "Update"}
-          </Button>
+      {!((isDescriptionFocused || isInputFocused) && isMobile) && (
+        <div className="fixed bottom-4 left-0 right-0 px-5 py-4">
+          <div className="flex gap-3">
+            <Button
+              variant="outlined"
+              className="flex-1"
+              onClick={() => navigate("/webapp/events")}
+            >
+              Back
+            </Button>
+            <Button
+              variant="filled"
+              className="flex-1"
+              onClick={handleUpdateEvent}
+              disabled={isUpdating}
+            >
+              {isUpdating ? <SplitText text="Updating..." /> : "Update"}
+            </Button>
+          </div>
         </div>
-      </div>
+      )}
 
       {showDurationDialog && (
         <DurationDialog

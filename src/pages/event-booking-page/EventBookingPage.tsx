@@ -47,6 +47,11 @@ export default function EventBookingPage({}: EventBookingPageProps) {
   const [paymentLink, setPaymentLink] = useState("");
   const [paymentId, setPaymentId] = useState("");
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [isInputFocused, setIsInputFocused] = useState(false);
+
+  const isMobile =
+    window.Telegram?.WebApp?.platform === "android" ||
+    window.Telegram?.WebApp?.platform === "ios";
 
   useEffect(() => {
     const fetchData = async () => {
@@ -99,10 +104,55 @@ export default function EventBookingPage({}: EventBookingPageProps) {
     return daySlots?.slots || [];
   };
 
-  const handlePaymentSuccess = async () => {
-    // После успешного платежа создаем бронирование
-    await submitBooking();
-    setShowPaymentDialog(false);
+  const handlePaymentSuccess = async (paymentData?: any) => {
+    // Бэкенд уже создал бронирование при успешной оплате, просто делаем редирект
+    if (paymentData && paymentData.bookingId && eventData && selectedDate) {
+      setShowPaymentDialog(false);
+
+      // Refresh bookings list
+      await refetchBookings();
+
+      // Найдем выбранный слот для получения полной информации
+      const selectedDay = availableSlots.find((day) => {
+        const dayDate = new Date(day.date);
+        return dayDate.toDateString() === selectedDate.toDateString();
+      });
+
+      const selectedSlot = selectedDay?.slots.find((slot) => {
+        return slot.startDate === selectedTime;
+      });
+
+      const guestEmails = additionalGuests.filter(
+        (email) => email.trim() !== ""
+      );
+      const telegramUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+      const telegramId = telegramUser?.id || "123456789";
+
+      // Navigate to booking success page с данными от бэкенда
+      const successParams = new URLSearchParams({
+        id: paymentData.bookingId,
+        eventId: eventId || "",
+        eventName: eventData.name || "Event",
+        price: eventData.price?.toString() || "0",
+        durationMinutes: eventData.durationMinutes?.toString() || "30",
+        telegramId: telegramId.toString(),
+        userEmail: guestEmail,
+        summary: paymentData.summary || eventData.name || "Booking",
+        guestEmail: (paymentData.guestEmail || guestEmails).join(","),
+        startDateTime:
+          paymentData.startDateTime || selectedSlot?.startDate || "",
+        endDateTime: paymentData.endDateTime || selectedSlot?.endDate || "",
+        googleMeetLink: "", // Будет заполнено бэкендом
+        comment: paymentData.comment || notes || "",
+        googleEventId: "",
+        transaction: paymentData.transaction || "",
+        explorerUrl: paymentData.explorerUrl || "",
+      });
+
+      navigate(`/webapp/booking-success?${successParams.toString()}`);
+    } else {
+      setShowPaymentDialog(false);
+    }
   };
 
   const handlePaymentClose = () => {
@@ -365,7 +415,6 @@ export default function EventBookingPage({}: EventBookingPageProps) {
         return;
       }
 
-      // Проверяем является ли событие платным
       if (eventData && eventData.price && eventData.price > 0) {
         // Создаем payment и редиректим
         await createPaymentAndRedirect();
@@ -475,7 +524,6 @@ export default function EventBookingPage({}: EventBookingPageProps) {
             numberOfMonths={1}
             className="mx-auto"
             disabled={(date) => {
-              // Блокируем прошлые даты
               if (date < new Date(new Date().setHours(0, 0, 0, 0))) {
                 return true;
               }
@@ -568,6 +616,8 @@ export default function EventBookingPage({}: EventBookingPageProps) {
             onChange={(e) => setGuestName(e.target.value)}
             className="w-full bg-white border-orange-sm rounded-[1rem] px-4 py-3 text-input"
             placeholder="Name"
+            onFocus={() => setIsInputFocused(true)}
+            onBlur={() => setIsInputFocused(false)}
           />
         </div>
 
@@ -578,6 +628,8 @@ export default function EventBookingPage({}: EventBookingPageProps) {
             onChange={(e) => setGuestEmail(e.target.value)}
             className="w-full bg-white border-orange-sm rounded-[1rem] px-4 py-3 text-input"
             placeholder="Email"
+            onFocus={() => setIsInputFocused(true)}
+            onBlur={() => setIsInputFocused(false)}
           />
         </div>
 
@@ -603,6 +655,8 @@ export default function EventBookingPage({}: EventBookingPageProps) {
               onChange={(e) => updateGuest(index, e.target.value)}
               className="flex-1 bg-white border-orange-sm rounded-[1rem] px-4 py-3 text-input"
               placeholder="Guest email"
+              onFocus={() => setIsInputFocused(true)}
+              onBlur={() => setIsInputFocused(false)}
             />
             <button
               onClick={() => removeGuest(index)}
@@ -620,6 +674,8 @@ export default function EventBookingPage({}: EventBookingPageProps) {
             className="w-full bg-white border-orange-sm rounded-[1rem] px-4 py-3 text-input resize-none"
             rows={4}
             placeholder="Please share anything that will help prepare for meeting."
+            onFocus={() => setIsInputFocused(true)}
+            onBlur={() => setIsInputFocused(false)}
           />
         </div>
       </div>
@@ -631,7 +687,7 @@ export default function EventBookingPage({}: EventBookingPageProps) {
       <AnimatedContainer
         duration={0.15}
         animation="blur"
-        className="px-5 pb-32"
+        className={`px-5 ${isInputFocused && isMobile ? "pb-104" : "pb-32"}`}
       >
         <AnimatePresence mode="wait">
           {currentStep === 1 && (
@@ -670,39 +726,41 @@ export default function EventBookingPage({}: EventBookingPageProps) {
         </AnimatePresence>
       </AnimatedContainer>
 
-      <div className="fixed bottom-4 left-0 right-0 px-5 py-4">
-        <div className="flex gap-3">
-          <Button variant="outlined" className="flex-1" onClick={handleBack}>
-            Back
-          </Button>
-          <Button
-            variant="filled"
-            className="flex-1"
-            onClick={handleContinue}
-            unactive={!canContinue()}
-          >
-            {submitting ? (
-              <div className="flex items-center gap-2">
-                <LoaderCircle className="h-4 w-4 animate-spin" />
-                Creating...
-              </div>
-            ) : isProcessingPayment ? (
-              <div className="flex items-center gap-2">
-                <LoaderCircle className="h-4 w-4 animate-spin" />
-                Processing...
-              </div>
-            ) : currentStep === 3 ? (
-              eventData && eventData.price && eventData.price > 0 ? (
-                "Pay & Book"
+      {!(isInputFocused && isMobile) && (
+        <div className="fixed bottom-4 left-0 right-0 px-5 py-4">
+          <div className="flex gap-3">
+            <Button variant="outlined" className="flex-1" onClick={handleBack}>
+              Back
+            </Button>
+            <Button
+              variant="filled"
+              className="flex-1"
+              onClick={handleContinue}
+              unactive={!canContinue()}
+            >
+              {submitting ? (
+                <div className="flex items-center gap-2">
+                  <LoaderCircle className="h-4 w-4 animate-spin" />
+                  Creating...
+                </div>
+              ) : isProcessingPayment ? (
+                <div className="flex items-center gap-2">
+                  <LoaderCircle className="h-4 w-4 animate-spin" />
+                  Processing...
+                </div>
+              ) : currentStep === 3 ? (
+                eventData && eventData.price && eventData.price > 0 ? (
+                  "Pay & Book"
+                ) : (
+                  "Create Booking"
+                )
               ) : (
-                "Create Booking"
-              )
-            ) : (
-              "Continue"
-            )}
-          </Button>
+                "Continue"
+              )}
+            </Button>
+          </div>
         </div>
-      </div>
+      )}
 
       {showWalletDialog && (
         <Dialog

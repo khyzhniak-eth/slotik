@@ -200,7 +200,7 @@ export default function EventDetailsDialog({
               Copy link
             </button>
             <div className="text-right">
-              Price: {event.price === 0 ? "Free" : `$${event.price}`}
+              {event.price === 0 ? "Free" : `$${event.price}`}
             </div>
           </div>
         </div>

@@ -2,7 +2,7 @@ name: Deploy Vite app via SFTP (password)
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 jobs:
@@ -33,13 +33,13 @@ jobs:
       - name: Upload dist/ via SFTP
         uses: wlixcc/SFTP-Deploy-Action@v1.2.6
         with:
-          server: ${{ secrets.VPS_HOST }}          # или оставь свои FTP_SERVER/USERNAME/PASSWORD
-          port: ${{ secrets.VPS_PORT }}            # 22
+          server: ${{ secrets.VPS_HOST }} # или оставь свои FTP_SERVER/USERNAME/PASSWORD
+          port: ${{ secrets.VPS_PORT }} # 22
           username: ${{ secrets.VPS_USER }}
           password: ${{ secrets.VPS_PASS }}
-          local_path: 'dist/*'                     # именно содержимое dist/
-          remote_path: ${{ secrets.VPS_PATH }}     # ДОЛЖЕН = DocumentRoot (напр., /var/www/webapp.ribas.botsband-dev.com)
-          delete_remote_files: true                # чистим старые файлы
+          local_path: "dist/*" # именно содержимое dist/
+          remote_path: ${{ secrets.VPS_PATH }} # ДОЛЖЕН = DocumentRoot (напр., /var/www/webapp.ribas.botsband-dev.com)
+          delete_remote_files: true # чистим старые файлы
 
       # === Пост-команды: права + reload Nginx по паролю ===
       - name: Post-deploy (permissions + apache reload)

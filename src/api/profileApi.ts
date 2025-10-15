@@ -169,12 +169,12 @@ export const profileApi = {
   },
 
   async updateAvailability(
-    telegramId: string,
+    calendarId: string,
     availability: AvailabilityUpdateRequest
   ): Promise<ApiResponse<null>> {
     try {
       const response = await fetch(
-        `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.UPDATE_AVAILABILITY}/${telegramId}`,
+        `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.UPDATE_AVAILABILITY}/${calendarId}`,
         {
           method: "PUT",
           headers: {
@@ -201,10 +201,10 @@ export const profileApi = {
     }
   },
 
-  async resetAvailability(telegramId: string): Promise<ApiResponse<null>> {
+  async resetAvailability(calendarId: string): Promise<ApiResponse<null>> {
     try {
       const response = await fetch(
-        `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.RESET_AVAILABILITY}/${telegramId}`,
+        `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.RESET_AVAILABILITY}/${calendarId}`,
         {
           method: "PUT",
           headers: {

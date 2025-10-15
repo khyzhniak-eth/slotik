@@ -16,6 +16,7 @@ import CreateEventPage from "./pages/create-event-page/CreateEventPage";
 import EditEventPage from "./pages/edit-event-page/EditEventPage";
 import EventBookingPage from "./pages/event-booking-page/EventBookingPage";
 import EventSuccessPage from "./pages/event-success-page/EventSuccessPage";
+import BookingSuccessPage from "./pages/booking-success-page/BookingSuccessPage";
 import { Toaster } from "@/components/ui/toaster";
 
 function App() {
@@ -145,6 +146,7 @@ function App() {
         element={<EventBookingPage />}
       />
       <Route path="/webapp/event-success" element={<EventSuccessPage />} />
+      <Route path="/webapp/booking-success" element={<BookingSuccessPage />} />
       <Route path="/webapp/login" element={<Navigate to="/" replace />} />
     </Routes>
   );
