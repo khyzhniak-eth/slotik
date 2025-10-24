@@ -36,7 +36,6 @@ export default function EditBookingPage() {
   const [currentStep, setCurrentStep] = useState<BookingStep>(1);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>();
   const [selectedTime, setSelectedTime] = useState<string>("");
-  const [guestName, setGuestName] = useState("");
   const [guestEmail, setGuestEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [additionalGuests, setAdditionalGuests] = useState<string[]>([]);
