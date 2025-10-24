@@ -34,6 +34,23 @@ export interface CreateBookingResponse {
   message: string;
 }
 
+export interface UpdateBookingRequest {
+  telegramId: number;
+  eventId: string;
+  summary: string;
+  comment?: string;
+  startDateTime: string;
+  endDateTime: string;
+  userEmail: string;
+  guestEmail: string[];
+}
+
+export interface UpdateBookingResponse {
+  error: boolean;
+  message: string;
+  data: Booking;
+}
+
 export interface Booking {
   id: string;
   type: string;
@@ -65,9 +82,12 @@ export interface GetBookingByIdResponse {
 }
 
 export const bookingApi = {
-  async getAvailableSlots(eventId: string): Promise<GetAvailableSlotsResponse> {
+  async getAvailableSlots(
+    eventId: string,
+    accountIdBookingUser: string
+  ): Promise<GetAvailableSlotsResponse> {
     const response = await fetch(
-      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.BOOKING_AVAILABLE_SLOTS}?eventId=${eventId}`,
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.BOOKING_AVAILABLE_SLOTS}?eventId=${eventId}&accountIdBookingUser=${accountIdBookingUser}`,
       {
         method: "GET",
         headers: {
@@ -131,6 +151,29 @@ export const bookingApi = {
         headers: {
           Accept: "application/json",
         },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    return response.json();
+  },
+
+  async updateBooking(
+    bookingId: string,
+    bookingData: UpdateBookingRequest
+  ): Promise<UpdateBookingResponse> {
+    const response = await fetch(
+      `${API_CONFIG.BASE_URL}${API_CONFIG.ENDPOINTS.BOOKING_UPDATE}/${bookingId}`,
+      {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(bookingData),
       }
     );
 

@@ -38,7 +38,6 @@ export default function EditEventPage() {
     window.Telegram?.WebApp?.platform === "android" ||
     window.Telegram?.WebApp?.platform === "ios";
 
-  // Load event data when component mounts
   useEffect(() => {
     if (eventId && events.length > 0) {
       const foundEvent = events.find((e) => e.id === eventId);
@@ -100,7 +99,6 @@ export default function EditEventPage() {
 
     const durationInMinutes = parseInt(duration.replace(" min", ""));
 
-    // Format dates as YYYY-MM-DD without timezone conversion
     const formatDate = (date: Date) => {
       const year = date.getFullYear();
       const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -113,14 +111,24 @@ export default function EditEventPage() {
       selectedDateRange.to || selectedDateRange.from
     )}T23:59:59.999`;
 
+    const primaryCalendar = user?.googleAccounts?.find(
+      (account) => account.isPrimary
+    );
+
+    if (!primaryCalendar) {
+      window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error");
+      toast.error("No primary calendar found");
+      return;
+    }
+
     const eventData: UpdateEventRequest = {
-      name: eventName,
+      name: eventName, 
       startDate,
       endDate,
       durationMinutes: durationInMinutes,
       price: isPaidEvent ? parseFloat(price) || 0 : 0,
       comment: description,
-      calendarId: "primary",
+      calendarId: primaryCalendar.id,
     };
 
     try {

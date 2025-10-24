@@ -17,6 +17,7 @@ export default function BookingSuccessPage() {
   const [error, setError] = useState<string>("");
 
   const bookingId = searchParams.get("id");
+  const isEdit = searchParams.get("isEdit") === "true";
 
   useEffect(() => {
     const fetchBookingData = async () => {
@@ -150,10 +151,12 @@ export default function BookingSuccessPage() {
       {/* Success Message */}
       <div className="text-center mb-8">
         <h1 className="text-montserrat-semibold-2xl text-orange mb-2">
-          Booking successful!
+          {isEdit ? "Booking updated!" : "Booking successful!"}
         </h1>
         <p className="text-[#B4B4B4] text-montserrat-normal-base px-10">
-          Your booking has been confirmed and scheduled.
+          {isEdit
+            ? "Your booking has been updated successfully."
+            : "Your booking has been confirmed and scheduled."}
         </p>
       </div>
 

@@ -23,6 +23,7 @@ export const API_CONFIG = {
     BOOKING_AVAILABLE_SLOTS: "/api/booking/available-slots",
     BOOKING_CREATE: "/api/booking/create",
     BOOKING_GET_BY_ID: "/api/booking",
+    BOOKING_UPDATE: "/api/booking",
   },
   TIMEOUT: 10000,
 } as const;

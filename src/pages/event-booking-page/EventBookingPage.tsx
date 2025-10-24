@@ -60,10 +60,21 @@ export default function EventBookingPage({}: EventBookingPageProps) {
         return;
       }
 
+      // Получаем primary calendar ID пользователя
+      const primaryCalendar = user?.googleAccounts?.find(
+        (account) => account.isPrimary
+      );
+
+      if (!primaryCalendar) {
+        console.error("No primary calendar found");
+        setLoading(false);
+        return;
+      }
+
       try {
         const [eventResponse, slotsResponse] = await Promise.all([
           eventApi.getEventById(eventId),
-          bookingApi.getAvailableSlots(eventId),
+          bookingApi.getAvailableSlots(eventId, primaryCalendar.id),
         ]);
 
         if (!eventResponse.error && eventResponse.data) {

@@ -13,7 +13,9 @@ import Dialog from "@/components/dialogs/Dialog";
 import EventCard from "@/components/card/EventCard";
 import BookingCard from "@/components/card/BookingCard";
 import EventDetailsDialog from "@/components/dialogs/EventDetailsDialog";
+import BookingDetailsDialog from "@/components/dialogs/BookingDetailsDialog";
 import type { Event } from "@/api/eventApi";
+import type { Booking } from "@/api/bookingApi";
 
 export default function HomePage() {
   const [searchParams] = useSearchParams();
@@ -24,6 +26,8 @@ export default function HomePage() {
   const [showLimitedDialog, setShowLimitedDialog] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
   const [isEventDetailsOpen, setIsEventDetailsOpen] = useState(false);
+  const [selectedBooking, setSelectedBooking] = useState<Booking | null>(null);
+  const [isBookingDetailsOpen, setIsBookingDetailsOpen] = useState(false);
 
   const message = searchParams.get("message");
   const success = searchParams.get("success") === "true";
@@ -67,10 +71,36 @@ export default function HomePage() {
     handleCloseEventDetails();
   };
 
-  const handleBookingClick = (booking: any) => {
-    // Открываем Google Meet ссылку если есть
-    if (booking.googleMeetLink) {
-      window.Telegram?.WebApp?.openLink(booking.googleMeetLink, {
+  const handleBookingClick = (booking: Booking) => {
+    // Для my-booking открываем диалог
+    if (booking.type === "my-booking") {
+      setSelectedBooking(booking);
+      setIsBookingDetailsOpen(true);
+    } else {
+      // Для других типов открываем Google Meet ссылку если есть
+      if (booking.googleMeetLink) {
+        window.Telegram?.WebApp?.openLink(booking.googleMeetLink, {
+          try_instant_view: false,
+        });
+      }
+    }
+  };
+
+  const handleCloseBookingDetails = () => {
+    setIsBookingDetailsOpen(false);
+    setSelectedBooking(null);
+  };
+
+  const handleEditBooking = () => {
+    if (selectedBooking) {
+      handleCloseBookingDetails();
+      navigate(`/webapp/edit-booking/${selectedBooking.id}`);
+    }
+  };
+
+  const handleJoinMeet = () => {
+    if (selectedBooking?.googleMeetLink) {
+      window.Telegram?.WebApp?.openLink(selectedBooking.googleMeetLink, {
         try_instant_view: false,
       });
     }
@@ -202,6 +232,14 @@ export default function HomePage() {
         onClose={handleCloseEventDetails}
         onEdit={handleEditEvent}
         onDelete={handleDeleteEvent}
+      />
+
+      <BookingDetailsDialog
+        booking={selectedBooking}
+        isOpen={isBookingDetailsOpen}
+        onClose={handleCloseBookingDetails}
+        onEdit={handleEditBooking}
+        onJoinMeet={handleJoinMeet}
       />
     </Layout>
   );

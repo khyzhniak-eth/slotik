@@ -14,6 +14,7 @@ import WalletConfirmationPage from "./pages/wallet-confirmation-page/WalletConfi
 import SubscriptionPage from "./pages/subscription-page/SubscriptionPage";
 import CreateEventPage from "./pages/create-event-page/CreateEventPage";
 import EditEventPage from "./pages/edit-event-page/EditEventPage";
+import EditBookingPage from "./pages/edit-booking-page/EditBookingPage";
 import EventBookingPage from "./pages/event-booking-page/EventBookingPage";
 import EventSuccessPage from "./pages/event-success-page/EventSuccessPage";
 import BookingSuccessPage from "./pages/booking-success-page/BookingSuccessPage";
@@ -141,6 +142,10 @@ function App() {
       <Route path="/webapp/calendars" element={<CalendarsPage />} />
       <Route path="/webapp/create-event-range" element={<CreateEventPage />} />
       <Route path="/webapp/edit-event/:eventId" element={<EditEventPage />} />
+      <Route
+        path="/webapp/edit-booking/:bookingId"
+        element={<EditBookingPage />}
+      />
       <Route
         path="/webapp/event-booking/:eventId"
         element={<EventBookingPage />}
