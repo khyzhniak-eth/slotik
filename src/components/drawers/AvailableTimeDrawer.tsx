@@ -43,6 +43,10 @@ const defaultSchedule: WeekSchedule = {
 };
 
 const timeOptions = [
+  "06:00",
+  "06:30",
+  "07:00",
+  "07:30",
   "08:00",
   "08:30",
   "09:00",
@@ -68,6 +72,14 @@ const timeOptions = [
   "19:00",
   "19:30",
   "20:00",
+  "20:30",
+  "21:00",
+  "21:30",
+  "22:00",
+  "22:30",
+  "23:00",
+  "23:30",
+  "24:00",
 ];
 
 const convertApiToSchedule = (apiAvailability: any): WeekSchedule => {
@@ -354,7 +366,7 @@ export default function AvailableTimeDrawer({
                           className="px-4 py-2 border-orange-sm text-orange rounded-[1rem] text-montserrat-semibold-base bg-white appearance-none focus:outline-none"
                         >
                           {timeOptions
-                            .filter((time) => time <= "19:30")
+                            .filter((time) => time <= "23:30")
                             .map((time) => (
                               <option key={time} value={time}>
                                 {time}
@@ -372,7 +384,7 @@ export default function AvailableTimeDrawer({
                           {timeOptions
                             .filter(
                               (time) =>
-                                time > daySchedule.startTime && time >= "08:30"
+                                time > daySchedule.startTime && time >= "06:30"
                             )
                             .map((time) => (
                               <option key={time} value={time}>
