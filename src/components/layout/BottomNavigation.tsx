@@ -3,7 +3,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import Home from "@/assets/svg/home.svg";
 import Events from "@/assets/svg/events.svg";
 import Profile from "@/assets/svg/profile.svg";
-import Settings from "@/assets/svg/settings.svg";
 import { buttonVariants } from "@/types";
 
 interface MobileBottomNavigationProps {
@@ -36,12 +35,6 @@ export default function MobileBottomNavigation({
       name: "Profile",
       icon: Profile,
       route: "/webapp/profile",
-    },
-    {
-      id: 4,
-      name: "Settings",
-      icon: Settings,
-      route: "/webapp/settings",
     },
   ];
 

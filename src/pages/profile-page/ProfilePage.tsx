@@ -10,11 +10,13 @@ import VerificationDialog from "@/components/dialogs/VerificationDialog";
 import Dialog from "@/components/dialogs/Dialog";
 import WalletQRDialog from "@/components/dialogs/WalletQRDialog";
 import { phantomApi } from "@/api/phantomApi";
+import { profileApi } from "@/api/profileApi";
 import { toast } from "sonner";
 import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/Button-custom";
 
 export default function ProfilePage() {
-  const { user, refetchUser } = useAuth();
+  const { user, refetchUser, logout } = useAuth();
   const navigate = useNavigate();
 
   const [searchParams] = useSearchParams();
@@ -25,6 +27,7 @@ export default function ProfilePage() {
   const [qrLogId, setQrLogId] = useState<string>("");
   const [showSuccessDialog, setShowSuccessDialog] = useState(false);
   const [shouldOpenAvailableTime, setShouldOpenAvailableTime] = useState(false);
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
 
   const message = searchParams.get("message");
   const success = searchParams.get("success") === "true";
@@ -94,6 +97,37 @@ export default function ProfilePage() {
         toast.error("Failed to remove wallet");
       }
       throw error;
+    }
+  };
+
+  const handleLogout = async () => {
+    if (!user) return;
+
+    try {
+      // Delete all Google accounts
+      if (user.googleAccounts && user.googleAccounts.length > 0) {
+        const deletePromises = user.googleAccounts.map((account) =>
+          profileApi.deleteGoogleAccount(account.id)
+        );
+        
+        await Promise.all(deletePromises);
+      }
+
+      // Delete wallet if exists
+      if (user.wallet?.publicKey) {
+        const telegramId =
+          window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString();
+        if (telegramId) {
+          await phantomApi.deleteWallet(telegramId);
+        }
+      }
+
+      // Call logout which clears localStorage and redirects
+      logout(navigate);
+    } catch (error) {
+      console.error("Error during logout:", error);
+      // Even if there's an error, still logout locally
+      logout(navigate);
     }
   };
 
@@ -245,6 +279,16 @@ export default function ProfilePage() {
             </motion.button>
           </div>
         </div>
+
+        <div className="mt-12 mb-8">
+          <Button
+            variant="filled"
+            onClick={() => setShowLogoutDialog(true)}
+            className="w-full"
+          >
+            Logout
+          </Button>
+        </div>
       </AnimatedContainer>
       {showDialog && (
         <VerificationDialog
@@ -294,6 +338,16 @@ export default function ProfilePage() {
           title="Success"
           message="Wallet connected successfully!"
           onClose={handleSuccessDialogClose}
+        />
+      )}
+
+      {showLogoutDialog && (
+        <Dialog
+          loadingConfirmText="Logging out..."
+          confirmText="Logout"
+          message="Are you sure you want to logout? This will disconnect all your Google accounts and remove your wallet connection."
+          onClose={() => setShowLogoutDialog(false)}
+          onConfirm={handleLogout}
         />
       )}
     </Layout>

@@ -440,7 +440,12 @@ export default function EditBookingPage() {
         </h1>
       </div>
 
-      {eventData && <EventCard event={eventData} />}
+      {eventData && (
+        <EventCard 
+          event={eventData}
+          selectedDate={selectedDate}
+        />
+      )}
 
       <div className="grid grid-cols-4 gap-3">
         {selectedDate ? (
@@ -478,16 +483,12 @@ export default function EditBookingPage() {
   const renderStep3 = () => (
     <div className="space-y-6">
       <div className="space-y-4">
-        {eventData && <EventCard event={eventData} />}
-        {selectedDate && selectedTime && (
-          <div className="bg-white border-orange-sm rounded-[1rem] p-4">
-            <div className="text-orange text-montserrat-semibold-base mb-2">
-              Selected Time:
-            </div>
-            <div className="text-orange text-inter-normal-sm">
-              {formatSelectedDateTime()}
-            </div>
-          </div>
+        {eventData && (
+          <EventCard 
+            event={eventData}
+            selectedDate={selectedDate}
+            selectedTime={selectedTime}
+          />
         )}
       </div>
 
@@ -598,9 +599,9 @@ export default function EditBookingPage() {
       </AnimatedContainer>
 
       {!(isInputFocused && isMobile) && (
-        <div className="fixed bottom-4 left-0 right-0 px-5 py-4">
+        <div className="fixed bottom-0 left-0 right-0 px-5 pt-4 pb-6 bg-white safe-area-pb">
           <div className="flex gap-3">
-            <Button variant="outlined" className="flex-1" onClick={handleBack}>
+            <Button variant="outlined" className="flex-1 bg-white" onClick={handleBack}>
               Back
             </Button>
             <Button

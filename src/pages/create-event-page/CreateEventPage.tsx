@@ -325,11 +325,11 @@ export default function CreateEventPage() {
       </AnimatedContainer>
 
       {!((isDescriptionFocused || isInputFocused) && isMobile) && (
-        <div className="fixed bottom-4 left-0 right-0 px-5 py-4">
+        <div className="fixed bottom-0 left-0 right-0 px-5 pt-4 pb-6 bg-white safe-area-pb">
           <div className="flex gap-3">
             <Button
               variant="outlined"
-              className="flex-1"
+              className="flex-1 bg-white"
               onClick={() => navigate(-1)}
             >
               Back

@@ -58,7 +58,7 @@ export default function EventSuccessPage() {
     <AnimatedContainer
       duration={0.3}
       animation="blur"
-      className="px-5 py-8 min-h-screen flex flex-col items-center justify-center"
+      className="px-5 py-8 min-h-screen flex flex-col items-center"
     >
       {/* Success Message */}
       <div className="text-center mb-8">

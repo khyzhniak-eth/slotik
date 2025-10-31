@@ -8,12 +8,16 @@ interface EventCardProps {
   event: Event;
   className?: string;
   onClick?: () => void;
+  selectedDate?: Date;
+  selectedTime?: string;
 }
 
 export default function EventCard({
   event,
   className = "",
   onClick,
+  selectedDate,
+  selectedTime,
 }: EventCardProps) {
   const formatDateRange = () => {
     const start = new Date(event.startDate);
@@ -31,6 +35,40 @@ export default function EventCard({
 
   const formatDuration = () => {
     return `${event.durationMinutes} min`;
+  };
+
+  const formatSelectedDateTime = () => {
+    // Если нет даты - возвращаем null (показываем диапазон событий)
+    if (!selectedDate) return null;
+
+    const formatDate = (date: Date) => {
+      return date.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+    };
+
+    // Если есть дата, но нет времени - показываем только дату
+    if (!selectedTime) {
+      return formatDate(selectedDate);
+    }
+
+    // Если есть и дата и время - показываем дату и время
+    const formatTime = (isoString: string): string => {
+      const date = new Date(isoString);
+      return date.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+    };
+
+    const startTime = formatTime(selectedTime);
+    const dateStr = formatDate(selectedDate);
+
+    return `${startTime}, ${dateStr}`;
   };
 
   return (
@@ -66,7 +104,7 @@ export default function EventCard({
           <span>{formatDuration()}</span>
         </div>
         <div className="text-right text-inter-normal-sm">
-          {formatDateRange()}
+          {formatSelectedDateTime() || ""}
         </div>
       </div>
     </motion.div>
