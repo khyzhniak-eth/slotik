@@ -143,37 +143,6 @@ export default function EditBookingPage() {
     });
   };
 
-  const formatSelectedDateTime = () => {
-    if (!selectedDate || !selectedTime) return "";
-
-    const selectedSlot = getAvailableTimesForDate(selectedDate).find(
-      (slot) => slot.startDate === selectedTime
-    );
-
-    if (!selectedSlot) {
-      // If slot not found, format the selected time directly
-      const startTime = formatTimeFromISO(selectedTime);
-      const dateStr = selectedDate.toLocaleDateString("en-US", {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      });
-      return `${startTime}, ${dateStr}`;
-    }
-
-    const startTime = formatTimeFromISO(selectedSlot.startDate);
-    const endTime = formatTimeFromISO(selectedSlot.endDate);
-    const dateStr = selectedDate.toLocaleDateString("en-US", {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-
-    return `${startTime} - ${endTime}, ${dateStr}`;
-  };
-
   const submitBookingUpdate = async () => {
     if (!bookingId || !selectedDate || !selectedTime || !booking) {
       toast.error("Missing booking information");

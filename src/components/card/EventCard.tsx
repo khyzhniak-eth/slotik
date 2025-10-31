@@ -19,20 +19,6 @@ export default function EventCard({
   selectedDate,
   selectedTime,
 }: EventCardProps) {
-  const formatDateRange = () => {
-    const start = new Date(event.startDate);
-    const end = new Date(event.endDate);
-
-    const formatDate = (date: Date) => {
-      return date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-      });
-    };
-
-    return `${formatDate(start)} - ${formatDate(end)}`;
-  };
-
   const formatDuration = () => {
     return `${event.durationMinutes} min`;
   };

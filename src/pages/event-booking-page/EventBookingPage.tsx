@@ -293,27 +293,6 @@ export default function EventBookingPage({}: EventBookingPageProps) {
     );
   }
 
-  const formatSelectedDateTime = () => {
-    if (!selectedDate || !selectedTime || !eventData) return "";
-
-    const selectedSlot = getAvailableTimesForDate(selectedDate).find(
-      (slot) => slot.startDate === selectedTime
-    );
-
-    if (!selectedSlot) return "";
-
-    const startTime = formatTimeFromISO(selectedSlot.startDate);
-    const endTime = formatTimeFromISO(selectedSlot.endDate);
-    const dateStr = selectedDate.toLocaleDateString("en-US", {
-      weekday: "short",
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-
-    return `${startTime} - ${endTime}, ${dateStr}`;
-  };
-
   const submitBooking = async () => {
     if (!eventId || !selectedDate || !selectedTime || !eventData) {
       toast.error("Missing booking information");
