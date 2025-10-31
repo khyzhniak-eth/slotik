@@ -141,20 +141,22 @@ export default function EventsPage() {
   return (
     <Layout customHeader={customHeader}>
       <AnimatedContainer duration={0.25} animation="fadeIn" className="px-5">
-        <motion.div
-          variants={buttonVariants}
-          whileTap="tap"
-          className="flex items-center justify-end gap-2 mb-4 -mt-5"
-          onClick={handleAddEventClick}
-        >
-          <span className="text-orange text-inter-normal-base">Add event</span>
-          <div className="w-10 h-10 bg-[#FE5E2C] rounded-full flex items-center justify-center">
-            <img
-              src={Plus}
-              className="w-5 h-5 rounded-[0.25rem] object-cover block"
-            />
-          </div>
-        </motion.div>
+        {activeTab === "created" && (
+          <motion.div
+            variants={buttonVariants}
+            whileTap="tap"
+            className="flex items-center justify-end gap-2 mb-4 -mt-5"
+            onClick={handleAddEventClick}
+          >
+            <span className="text-orange text-inter-normal-base">Add event</span>
+            <div className="w-10 h-10 bg-[#FE5E2C] rounded-full flex items-center justify-center">
+              <img
+                src={Plus}
+                className="w-5 h-5 rounded-[0.25rem] object-cover block"
+              />
+            </div>
+          </motion.div>
+        )}
         {activeTab === "created" && (
           <div>
             <EventList
