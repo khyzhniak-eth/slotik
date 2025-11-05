@@ -177,10 +177,16 @@ export const bookingApi = {
       }
     );
 
+    const result = await response.json();
+
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      return {
+        error: true,
+        message: result.message || `HTTP error! status: ${response.status}`,
+        data: null as any,
+      };
     }
 
-    return response.json();
+    return result;
   },
 };
