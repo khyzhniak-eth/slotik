@@ -286,7 +286,7 @@ export default function ProfilePage() {
             onClick={() => setShowLogoutDialog(true)}
             className="w-full"
           >
-            Log out
+            Log Out
           </Button>
         </div>
       </AnimatedContainer>
@@ -344,7 +344,7 @@ export default function ProfilePage() {
       {showLogoutDialog && (
         <Dialog
           loadingConfirmText="Logging out..."
-          confirmText="Log out"
+          confirmText="Log Out"
           message="Are you sure you want to logout? This will disconnect all your Google accounts and remove your wallet connection."
           onClose={() => setShowLogoutDialog(false)}
           onConfirm={handleLogout}
