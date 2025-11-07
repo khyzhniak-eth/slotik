@@ -109,7 +109,7 @@ export default function ProfilePage() {
         const deletePromises = user.googleAccounts.map((account) =>
           profileApi.deleteGoogleAccount(account.id)
         );
-        
+
         await Promise.all(deletePromises);
       }
 
@@ -286,7 +286,7 @@ export default function ProfilePage() {
             onClick={() => setShowLogoutDialog(true)}
             className="w-full"
           >
-            Logout
+            Log out
           </Button>
         </div>
       </AnimatedContainer>
@@ -344,7 +344,7 @@ export default function ProfilePage() {
       {showLogoutDialog && (
         <Dialog
           loadingConfirmText="Logging out..."
-          confirmText="Logout"
+          confirmText="Log out"
           message="Are you sure you want to logout? This will disconnect all your Google accounts and remove your wallet connection."
           onClose={() => setShowLogoutDialog(false)}
           onConfirm={handleLogout}
