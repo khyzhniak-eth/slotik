@@ -104,7 +104,6 @@ export default function ProfilePage() {
     if (!user) return;
 
     try {
-      // Delete all Google accounts
       if (user.googleAccounts && user.googleAccounts.length > 0) {
         const deletePromises = user.googleAccounts.map((account) =>
           profileApi.deleteGoogleAccount(account.id)
@@ -113,7 +112,6 @@ export default function ProfilePage() {
         await Promise.all(deletePromises);
       }
 
-      // Delete wallet if exists
       if (user.wallet?.publicKey) {
         const telegramId =
           window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString();
@@ -122,11 +120,8 @@ export default function ProfilePage() {
         }
       }
 
-      // Call logout which clears localStorage and redirects
       logout(navigate);
     } catch (error) {
-      console.error("Error during logout:", error);
-      // Even if there's an error, still logout locally
       logout(navigate);
     }
   };

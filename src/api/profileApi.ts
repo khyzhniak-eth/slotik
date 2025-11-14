@@ -96,7 +96,6 @@ export const profileApi = {
       const result: ApiResponse<UserProfile> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error fetching profile:", error);
       return {
         data: null,
         error: true,
@@ -125,7 +124,6 @@ export const profileApi = {
       const result: ApiResponse<null> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error deleting Google account:", error);
       return {
         data: null,
         error: true,
@@ -158,7 +156,6 @@ export const profileApi = {
         await response.json();
       return result;
     } catch (error) {
-      console.error("Error setting primary account:", error);
       return {
         data: null,
         error: true,
@@ -191,7 +188,6 @@ export const profileApi = {
       const result: ApiResponse<null> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error updating availability:", error);
       return {
         data: null,
         error: true,
@@ -220,7 +216,6 @@ export const profileApi = {
       const result: ApiResponse<null> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error resetting availability:", error);
       return {
         data: null,
         error: true,

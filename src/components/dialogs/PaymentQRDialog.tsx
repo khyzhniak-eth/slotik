@@ -70,7 +70,6 @@ export default function PaymentQRDialog({
           }, 300);
         }
       } catch (error) {
-        console.error("Error checking payment status:", error);
       }
     };
 

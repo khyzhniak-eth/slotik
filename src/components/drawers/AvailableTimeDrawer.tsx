@@ -220,7 +220,6 @@ export default function AvailableTimeDrawer({
         description: "Available time reset to default",
       });
     } catch (error) {
-      console.error("Error resetting availability:", error);
       toast.error("Failed to reset availability");
     } finally {
       setIsResetting(false);
@@ -285,7 +284,6 @@ export default function AvailableTimeDrawer({
         description: "Available time saved successfully",
       });
     } catch (error) {
-      console.error("Error saving availability:", error);
       toast.error("Failed to save availability");
     } finally {
       setIsSaving(false);

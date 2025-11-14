@@ -39,7 +39,6 @@ export function BookingProvider({ children }: BookingProviderProps) {
 
       setBookings(response.data);
     } catch (err) {
-      console.error("Error fetching bookings:", err);
       setError(err instanceof Error ? err.message : "Failed to fetch bookings");
     } finally {
       setIsLoading(false);

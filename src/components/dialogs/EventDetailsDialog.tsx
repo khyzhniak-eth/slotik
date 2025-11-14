@@ -113,24 +113,19 @@ export default function EventDetailsDialog({
         throw new Error(response.message);
       }
 
-      // Refetch events and user data to update the lists and limits
       await Promise.all([refetchEvents(), refetchUser()]);
 
-      // Call parent's onDelete callback if provided
       onDelete?.();
 
-      // Close the dialog first
       handleClose();
 
-      // Show success toast and haptic feedback only after dialog is closed
       setTimeout(() => {
         toast.success("Event deleted successfully");
         window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(
           "success"
         );
-      }, 350); // Wait for dialog close animation (300ms) + small buffer
+      }, 350);
     } catch (error) {
-      console.error("Error deleting event:", error);
       toast.error(
         error instanceof Error ? error.message : "Failed to delete event"
       );
@@ -147,7 +142,6 @@ export default function EventDetailsDialog({
       window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
       toast.success("Link copied to clipboard!");
     } catch (error) {
-      console.error("Failed to copy link:", error);
       toast.error("Failed to copy link");
     }
   };

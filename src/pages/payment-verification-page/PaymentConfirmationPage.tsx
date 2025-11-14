@@ -38,13 +38,10 @@ export default function PaymentConfirmationPage() {
         });
 
         if (response.error) {
-          console.error("Payment verification failed:", response);
           setStatus("error");
           setMessage(response.message || "Payment verification failed");
           return;
         }
-
-        console.log("Payment verification response:", response.data);
 
         if (response.data && response.data.status === "COMPLETED") {
           setStatus("success");
@@ -59,7 +56,6 @@ export default function PaymentConfirmationPage() {
         setBookingId(response.data?.bookingId || "");
         
       } catch (error) {
-        console.error("Payment verification error:", error);
         setStatus("error");
         setMessage("Network error occurred during payment verification");
       }

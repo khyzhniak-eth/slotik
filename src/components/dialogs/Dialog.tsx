@@ -63,7 +63,6 @@ export default function DeleteCalendarDialog({
         onClose?.();
       }, 300);
     } catch (error) {
-      console.error("Error in confirm action:", error);
       setIsLoading(false);
     }
   };

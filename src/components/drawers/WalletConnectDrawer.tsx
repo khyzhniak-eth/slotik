@@ -53,7 +53,6 @@ export default function WalletConnectDrawer({
 
   const handleConnectWallet = async () => {
     if (!window.Telegram?.WebApp?.initDataUnsafe?.user?.id) {
-      console.error("Telegram user ID not found");
       return;
     }
 
@@ -86,7 +85,6 @@ export default function WalletConnectDrawer({
 
       setIsConnecting(false);
     } catch (error) {
-      console.error("Phantom connect error:", error);
       toast.error("Failed to connect wallet");
       setIsConnecting(false);
     }

@@ -18,7 +18,6 @@ export default function LoginPage() {
 
   const handleGoogleLogin = async () => {
     if (!telegramUser?.id) {
-      console.error("Telegram user ID not found");
       return;
     }
 
@@ -28,7 +27,6 @@ export default function LoginPage() {
       const response = await authApi.getOAuthUrl(telegramUser.id.toString());
 
       if (response.error) {
-        console.error("Error getting OAuth URL:", response.message);
         setIsLoading(false);
         return;
       }
@@ -39,7 +37,6 @@ export default function LoginPage() {
       tg.close();
       setIsLoading(false);
     } catch (error) {
-      console.error("OAuth error:", error);
       setIsLoading(false);
     }
   };

@@ -73,7 +73,6 @@ export const useTelegramWebApp = () => {
             tg.initDataUnsafe.start_param = undefined;
           }
         } catch (error) {
-          console.error("Failed to parse start param:", error);
         }
       }
 

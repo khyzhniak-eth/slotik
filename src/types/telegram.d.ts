@@ -226,7 +226,6 @@ declare global {
           offClick(fn: () => void): void;
         };
 
-        // Кнопка настроек
         SettingsButton?: {
           isVisible: boolean;
           show(): void;
@@ -235,7 +234,6 @@ declare global {
           offClick(fn: () => void): void;
         };
 
-        // Тактильная обратная связь
         HapticFeedback: {
           impactOccurred(
             style: "light" | "medium" | "heavy" | "rigid" | "soft"
@@ -244,7 +242,6 @@ declare global {
           selectionChanged(): void;
         };
 
-        // CloudStorage для хранения данных (в новых версиях)
         CloudStorage?: {
           setItem(
             key: string,

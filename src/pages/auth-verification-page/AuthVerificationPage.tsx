@@ -31,7 +31,6 @@ export default function AuthVerificationPage() {
         const response = await authApi.handleOAuthCallback(code, state);
 
         if (response.error) {
-          console.error("OAuth callback failed:", response);
           setStatus("error");
           setMessage(response.message || "Authorization failed");
           return;
@@ -39,13 +38,9 @@ export default function AuthVerificationPage() {
 
         setIsFirst(response.data?.isFirstAccount || false);
 
-        console.log("Email from response:", response.data?.email);
-        console.log("Full response data:", response.data);
-
         setStatus("success");
         setMessage(`Calendar ${response.data?.email} connected successfully!`);
       } catch (error) {
-        console.error("OAuth callback error:", error);
         setStatus("error");
         setMessage("Network error occurred");
       }

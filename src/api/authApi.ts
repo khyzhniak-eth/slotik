@@ -44,16 +44,12 @@ export const authApi = {
       API_CONFIG.ENDPOINTS.AUTH_OAUTH_CALLBACK
     }?code=${encodeURIComponent(code)}&state=${encodeURIComponent(state)}`;
 
-    console.log("Making OAuth callback request to:", url);
-
     const response = await fetch(url, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
     });
-
-    console.log("OAuth callback response status:", response.status);
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);

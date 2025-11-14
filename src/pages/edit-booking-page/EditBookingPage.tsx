@@ -53,7 +53,6 @@ export default function EditBookingPage() {
       }
 
       try {
-        // Fetch booking data
         const bookingResponse = await bookingApi.getBookingById(bookingId);
 
         if (bookingResponse.error || !bookingResponse.data) {
@@ -65,15 +64,12 @@ export default function EditBookingPage() {
         const bookingData = bookingResponse.data;
         setBooking(bookingData);
 
-        // Pre-fill form data
         setGuestEmail(bookingData.userEmail);
         setNotes(bookingData.comment || "");
         
-        // Parse guest emails
         if (bookingData.guestEmail) {
           let emails = bookingData.guestEmail;
           
-          // Remove [ and ] if they exist
           if (emails.startsWith('[') && emails.endsWith(']')) {
             emails = emails.slice(1, -1);
           }
@@ -85,12 +81,10 @@ export default function EditBookingPage() {
           setAdditionalGuests(guestEmails);
         }
 
-        // Set selected date and time
         const startDate = new Date(bookingData.startDateTime);
         setSelectedDate(startDate);
         setSelectedTime(bookingData.startDateTime);
 
-        // Fetch event data if eventId exists
         if (bookingData.eventId) {
           const [eventResponse, slotsResponse] = await Promise.all([
             eventApi.getEventById(bookingData.eventId),
@@ -109,7 +103,6 @@ export default function EditBookingPage() {
           }
         }
       } catch (error) {
-        console.error("Error fetching booking data:", error);
         toast.error("Failed to load booking");
         navigate("/webapp/home");
       } finally {
@@ -190,16 +183,12 @@ export default function EditBookingPage() {
         toast.error(response.message || "Failed to update booking");
         window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error");
       } else {
-        console.log("Booking updated successfully:", response);
         toast.success("Booking updated successfully!");
         window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(
           "success"
         );
 
-        // Refresh bookings list
         await refetchBookings();
-
-        // Navigate to success page
         const successParams = new URLSearchParams({
           id: bookingId,
           eventId: booking.eventId || "",
@@ -221,7 +210,6 @@ export default function EditBookingPage() {
         navigate(`/webapp/booking-success?${successParams.toString()}`);
       }
     } catch (error) {
-      console.error("Booking update error:", error);
       toast.error("Failed to update booking");
       window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error");
     } finally {

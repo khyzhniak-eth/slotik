@@ -79,24 +79,18 @@ export default function EventsPage() {
   };
 
   const handleEditEvent = () => {
-    // TODO: Implement edit functionality
-    console.log("Edit event:", selectedEvent);
     handleCloseEventDetails();
   };
 
   const handleDeleteEvent = () => {
-    // TODO: Implement delete functionality
-    console.log("Delete event:", selectedEvent);
     handleCloseEventDetails();
   };
 
   const handleBookingClick = (booking: Booking) => {
-    // Для my-booking открываем диалог
     if (booking.type === "my-booking") {
       setSelectedBooking(booking);
       setIsBookingDetailsOpen(true);
     } else {
-      // Для других типов открываем Google Meet ссылку если есть
       if (booking.googleMeetLink) {
         window.Telegram?.WebApp?.openLink(booking.googleMeetLink, {
           try_instant_view: false,

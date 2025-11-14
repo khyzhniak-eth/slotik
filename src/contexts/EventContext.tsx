@@ -41,7 +41,6 @@ export function EventProvider({ children }: EventProviderProps) {
 
       setEvents(response.data);
     } catch (err) {
-      console.error("Error fetching events:", err);
       setError(err instanceof Error ? err.message : "Failed to fetch events");
     } finally {
       setIsLoading(false);

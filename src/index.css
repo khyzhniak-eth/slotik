@@ -23,10 +23,8 @@
     height: 100%;
     overflow: hidden;
     background-color: #ffffff;
-    /* Дополнительная защита от зума */
     -webkit-text-size-adjust: 100%;
     -ms-text-size-adjust: 100%;
-    /* Отключаем выделение */
     -webkit-user-select: none;
     -moz-user-select: none;
     -ms-user-select: none;
@@ -374,7 +372,6 @@
     color: #3b82f6;
   }
 
-  /* Переопределяем стандартные стили Sonner */
   [data-sonner-toaster] [data-sonner-toast] {
     background: white !important;
     border: 1px solid #ff5e2c !important;
@@ -409,7 +406,6 @@
     border-radius: 0.5rem !important;
   }
 
-  /* Дополнительные стили для отключения выделения и зума */
   button,
   a,
   [role="button"] {
@@ -422,7 +418,6 @@
     touch-action: manipulation;
   }
 
-  /* Отключаем перетаскивание изображений */
   img {
     -webkit-user-drag: none;
     -khtml-user-drag: none;
@@ -431,7 +426,6 @@
     pointer-events: none;
   }
 
-  /* Разрешаем клики на интерактивных элементах */
   button,
   a,
   [role="button"],
@@ -440,7 +434,6 @@
     pointer-events: auto;
   }
 
-  /* Стили для placeholder текста */
   :-ms-input-placeholder {
     color: #b7b7ba;
     font-family: Inter;
@@ -450,7 +443,6 @@
     line-height: normal;
   }
 
-  /* Класс для обычного текста полей ввода */
   .text-input {
     color: #000000;
     font-family: Inter;
@@ -460,7 +452,6 @@
     line-height: normal;
   }
 
-  /* Убираем синие выделения при фокусе */
   input:focus,
   textarea:focus,
   select:focus {
@@ -468,7 +459,6 @@
     box-shadow: none;
   }
 
-  /* Убираем выделение для всех интерактивных элементов */
   input,
   textarea,
   select,

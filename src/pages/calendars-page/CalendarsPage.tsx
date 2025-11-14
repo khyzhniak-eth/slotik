@@ -52,7 +52,6 @@ export default function CalendarsPage() {
         });
       }
     } catch (error) {
-      console.error("Error setting primary account:", error);
       toast.error("Failed to set primary account");
     } finally {
       setLoadingAccountId(null);
@@ -99,7 +98,6 @@ export default function CalendarsPage() {
       );
 
       if (response.error) {
-        console.error("Error getting OAuth URL:", response.message);
         setIsLoading(false);
         return;
       }
@@ -110,7 +108,6 @@ export default function CalendarsPage() {
       tg.close();
       setIsLoading(false);
     } catch (error) {
-      console.error("OAuth error:", error);
       setIsLoading(false);
     }
   };

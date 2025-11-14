@@ -73,7 +73,6 @@ export default function WalletQRDialog({
           }, 300);
         }
       } catch (error) {
-        console.error("Error checking wallet status:", error);
       }
     };
 

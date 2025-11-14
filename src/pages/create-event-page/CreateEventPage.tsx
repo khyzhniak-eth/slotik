@@ -158,7 +158,6 @@ export default function CreateEventPage() {
 
       navigate(`/webapp/event-success?${successParams.toString()}`);
     } catch (error) {
-      console.error("Error creating event:", error);
       window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error");
       toast.error("Failed to create event. Please try again.");
     } finally {

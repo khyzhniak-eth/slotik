@@ -49,13 +49,11 @@ export default function EditEventPage() {
         setDescription(foundEvent.comment || "");
         setIsPaidEvent(foundEvent.price > 0);
 
-        // Set date range
         setSelectedDateRange({
           from: new Date(foundEvent.startDate),
           to: new Date(foundEvent.endDate),
         });
       } else {
-        // Event not found, redirect back
         navigate("/webapp/events");
       }
     }
@@ -154,7 +152,6 @@ export default function EditEventPage() {
         );
       }, 100);
     } catch (error) {
-      console.error("Error updating event:", error);
       toast.error(
         error instanceof Error ? error.message : "Failed to update event"
       );

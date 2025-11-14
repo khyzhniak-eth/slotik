@@ -40,18 +40,14 @@ export default function WalletConfirmationPage() {
         });
 
         if (response.error) {
-          console.error("Wallet connection failed:", response);
           setStatus("error");
           setMessage(response.message || "Wallet connection failed");
           return;
         }
 
-        console.log("Wallet connected successfully:", response.data);
-
         setStatus("success");
         setMessage("Phantom wallet connected successfully!");
       } catch (error) {
-        console.error("Wallet connection error:", error);
         setStatus("error");
         setMessage("Network error occurred");
       }

@@ -21,12 +21,10 @@ export default function BookingSuccessPage() {
 
   useEffect(() => {
     const fetchBookingData = async () => {
-      // Check if we have URL parameters (for free events)
       const hasUrlParams =
         searchParams.get("eventName") || searchParams.get("eventId");
 
       if (hasUrlParams) {
-        // Create booking from URL parameters (free events)
         const mockBooking: Booking = {
           id: bookingId || "temp-id",
           type: "my-booking",
@@ -56,7 +54,6 @@ export default function BookingSuccessPage() {
         return;
       }
 
-      // Fetch from API (paid events)
       if (!bookingId) {
         setError("No booking ID provided");
         setLoading(false);
@@ -72,7 +69,6 @@ export default function BookingSuccessPage() {
           setBooking(response.data);
         }
       } catch (error) {
-        console.error("Error fetching booking:", error);
         setError("Failed to load booking data");
       } finally {
         setLoading(false);
@@ -96,7 +92,6 @@ export default function BookingSuccessPage() {
 
       setTimeout(() => setIsCopied(false), 2000);
     } catch (error) {
-      console.error("Failed to copy link:", error);
       toast.error("Failed to copy link");
     }
   };
@@ -148,7 +143,6 @@ export default function BookingSuccessPage() {
       animation="blur"
       className="px-5 py-8 min-h-screen flex flex-col items-center justify-center"
     >
-      {/* Success Message */}
       <div className="text-center mb-8">
         <h1 className="text-montserrat-semibold-2xl text-orange mb-2">
           {isEdit ? "Booking updated!" : "Booking successful!"}
@@ -160,14 +154,12 @@ export default function BookingSuccessPage() {
         </p>
       </div>
 
-      {/* Success Icon */}
       <img
         src={SuccessLogo}
         alt="Success"
         className="w-32 h-32 rounded-[0.25rem] object-cover block mb-8"
       />
 
-      {/* Meeting Link Section */}
       {booking.googleMeetLink && (
         <div className="w-full mb-8">
           <div className="relative mb-2">
@@ -196,7 +188,6 @@ export default function BookingSuccessPage() {
 
       <BookingCard booking={booking} className="mb-8" />
 
-      {/* Go Back Button */}
       <Button
         variant="outlined"
         onClick={handleGoBack}

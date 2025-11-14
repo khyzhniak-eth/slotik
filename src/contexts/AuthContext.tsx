@@ -42,7 +42,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         setUser(userData);
         setHasProfile(true);
       } catch (error) {
-        console.error("Error parsing saved user data:", error);
         localStorage.removeItem("telegramId");
         localStorage.removeItem("userData");
         localStorage.removeItem("hasProfile");
@@ -51,28 +50,21 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   }, []);
 
   const checkProfile = async () => {
-    console.log("checkProfile: Starting, telegramUser =", telegramUser);
-
     if (telegramUser && telegramUser.id) {
       const tgId = telegramUser.id.toString();
-      console.log("checkProfile: telegramId =", tgId);
 
       setTelegramId(tgId);
       setIsLoading(true);
 
       try {
-        console.log("checkProfile: Making API call to getProfile");
         const profileResponse = await profileApi.getProfile(tgId);
-        console.log("checkProfile: API response =", profileResponse);
 
         if (profileResponse.error || !profileResponse.data) {
-          console.log("checkProfile: No profile found or error");
           setHasProfile(false);
           setUser(null);
           localStorage.removeItem("userData");
           localStorage.removeItem("hasProfile");
         } else {
-          console.log("checkProfile: Profile found");
           setHasProfile(true);
           setUser(profileResponse.data);
           localStorage.setItem(
@@ -82,7 +74,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           localStorage.setItem("hasProfile", "true");
         }
       } catch (error) {
-        console.error("checkProfile: Error checking profile:", error);
         setHasProfile(false);
         setUser(null);
       }
@@ -90,7 +81,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       localStorage.setItem("telegramId", tgId);
       setIsLoading(false);
     } else {
-      console.log("checkProfile: No telegram user available");
       setTelegramId(null);
       setHasProfile(false);
       setUser(null);
@@ -101,19 +91,13 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   useEffect(() => {
     const timer = setTimeout(() => {
       if (typeof window === "undefined" || !window.Telegram?.WebApp) {
-        console.log("AuthContext: No Telegram WebApp available");
         setIsLoading(false);
         return;
       }
 
-      console.log("AuthContext: telegramUser =", telegramUser);
-      console.log("AuthContext: telegramUser?.id =", telegramUser?.id);
-
       if (telegramUser && telegramUser.id) {
-        console.log("AuthContext: Calling checkProfile()");
         checkProfile();
       } else {
-        console.log("AuthContext: No telegram user, finishing loading");
         setIsLoading(false);
       }
     }, 300);
@@ -167,7 +151,6 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           localStorage.setItem("hasProfile", "true");
         }
       } catch (error) {
-        console.error("Error refetching user profile:", error);
         setHasProfile(false);
         setUser(null);
         localStorage.removeItem("userData");

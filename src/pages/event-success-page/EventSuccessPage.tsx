@@ -43,7 +43,6 @@ export default function EventSuccessPage() {
 
       setTimeout(() => setIsCopied(false), 2000);
     } catch (error) {
-      console.error("Failed to copy link:", error);
       toast.error("Failed to copy link");
     }
   };
@@ -59,7 +58,6 @@ export default function EventSuccessPage() {
         animation="blur"
         className="px-5 py-8 w-full flex flex-col items-center"
       >
-        {/* Success Message */}
         <div className="text-center mb-8">
           <h1 className="text-montserrat-semibold-2xl text-orange mb-2">
             Event successfully created!
@@ -69,14 +67,11 @@ export default function EventSuccessPage() {
           </p>
         </div>
 
-        {/* Success Icon */}
         <img
           src={SuccessLogo}
           alt="User Avatar"
           className="w-32 h-32 rounded-[0.25rem] object-cover block mb-8"
         />
-
-        {/* Link Section */}
         <div className="w-full mb-8">
           <div className="relative mb-2">
             <div className="flex items-center bg-white border-[1px] border-[#FD612D] rounded-[1rem] overflow-hidden">

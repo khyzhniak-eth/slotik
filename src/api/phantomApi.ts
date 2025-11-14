@@ -83,7 +83,6 @@ export const phantomApi = {
       const result: ApiResponse<ConnectLinkResponse> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error getting Phantom connect link:", error);
       return {
         data: null,
         error: true,
@@ -115,7 +114,6 @@ export const phantomApi = {
       const result: ApiResponse<null> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error handling Phantom connect:", error);
       return {
         data: null,
         error: true,
@@ -144,7 +142,6 @@ export const phantomApi = {
       const result: ApiResponse<null> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error deleting Phantom wallet:", error);
       return {
         data: null,
         error: true,
@@ -173,7 +170,6 @@ export const phantomApi = {
       const result: ApiResponse<WalletLogResponse> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error getting wallet log:", error);
       return {
         data: null,
         error: true,
@@ -205,7 +201,6 @@ export const phantomApi = {
       const result: ApiResponse<PaymentResponse> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error creating payment:", error);
       return {
         data: null,
         error: true,
@@ -236,7 +231,6 @@ export const phantomApi = {
       const result: ApiResponse<TransactionResponse> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error getting transaction:", error);
       return {
         data: null,
         error: true,
@@ -268,7 +262,6 @@ export const phantomApi = {
       const result: ApiResponse<TransactionResponse> = await response.json();
       return result;
     } catch (error) {
-      console.error("Error handling transaction:", error);
       return {
         data: null,
         error: true,

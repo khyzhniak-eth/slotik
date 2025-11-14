@@ -147,7 +147,6 @@ export default function DateRangeDialog({
               defaultMonth={new Date()}
               selected={currentDateRange}
               onSelect={(range) => {
-                console.log("Selected range:", range);
                 setCurrentDateRange(range);
               }}
               numberOfMonths={1}

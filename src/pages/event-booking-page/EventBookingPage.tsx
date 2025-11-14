@@ -60,13 +60,11 @@ export default function EventBookingPage({}: EventBookingPageProps) {
         return;
       }
 
-      // Получаем primary calendar ID пользователя
       const primaryCalendar = user?.googleAccounts?.find(
         (account) => account.isPrimary
       );
 
       if (!primaryCalendar) {
-        console.error("No primary calendar found");
         setLoading(false);
         return;
       }
@@ -81,9 +79,7 @@ export default function EventBookingPage({}: EventBookingPageProps) {
           const event = eventResponse.data;
           setEventData(event);
 
-          // Проверяем если event платный и у пользователя нет кошелька
           if (event.price && event.price > 0 && !user?.wallet?.publicKey) {
-            // Показываем диалог подключения кошелька
             setShowWalletDialog(true);
             return;
           }
@@ -116,14 +112,11 @@ export default function EventBookingPage({}: EventBookingPageProps) {
   };
 
   const handlePaymentSuccess = async (paymentData?: any) => {
-    // Бэкенд уже создал бронирование при успешной оплате, просто делаем редирект
     if (paymentData && paymentData.bookingId && eventData && selectedDate) {
       setShowPaymentDialog(false);
 
-      // Refresh bookings list
       await refetchBookings();
 
-      // Найдем выбранный слот для получения полной информации
       const selectedDay = availableSlots.find((day) => {
         const dayDate = new Date(day.date);
         return dayDate.toDateString() === selectedDate.toDateString();
@@ -138,8 +131,6 @@ export default function EventBookingPage({}: EventBookingPageProps) {
       );
       const telegramUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
       const telegramId = telegramUser?.id || "123456789";
-
-      // Navigate to booking success page с данными от бэкенда
       const successParams = new URLSearchParams({
         id: paymentData.bookingId,
         eventId: eventId || "",
@@ -153,7 +144,7 @@ export default function EventBookingPage({}: EventBookingPageProps) {
         startDateTime:
           paymentData.startDateTime || selectedSlot?.startDate || "",
         endDateTime: paymentData.endDateTime || selectedSlot?.endDate || "",
-        googleMeetLink: "", // Будет заполнено бэкендом
+        googleMeetLink: "",
         comment: paymentData.comment || notes || "",
         googleEventId: "",
         transaction: paymentData.transaction || "",
@@ -178,7 +169,6 @@ export default function EventBookingPage({}: EventBookingPageProps) {
       return;
     }
 
-    // Блокируем повторные нажатия во время обработки платежа
     if (isProcessingPayment) return;
 
     setIsProcessingPayment(true);
@@ -233,25 +223,21 @@ export default function EventBookingPage({}: EventBookingPageProps) {
         setPaymentId(paymentIdFromResponse);
         setPaymentLink(paymentUrl);
 
-        // Проверяем платформу (как в SubscriptionPage)
         const tg = window.Telegram.WebApp;
         const isMobile = tg.platform === "android" || tg.platform === "ios";
 
         if (isMobile) {
-          // На мобиле закрываем приложение и открываем ссылку
           tg.close();
           tg.openLink(paymentUrl, {
             try_instant_view: false,
           });
         } else {
-          // На ПК показываем QR dialog
           setShowPaymentDialog(true);
         }
       } else {
         toast.error("Payment URL not received");
       }
     } catch (error) {
-      console.error("Payment creation error:", error);
       toast.error("Failed to create payment");
     } finally {
       setIsProcessingPayment(false);
@@ -340,16 +326,13 @@ export default function EventBookingPage({}: EventBookingPageProps) {
         toast.error(response.message || "Failed to create booking");
         window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error");
       } else {
-        console.log("Booking created successfully:", response);
         toast.success("Booking created successfully!");
         window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred(
           "success"
         );
 
-        // Refresh bookings list
         await refetchBookings();
 
-        // Navigate to booking success page with booking data (for free events)
         const successParams = new URLSearchParams({
           id: response.data || "unknown",
           eventId: eventId,
@@ -362,7 +345,7 @@ export default function EventBookingPage({}: EventBookingPageProps) {
           guestEmail: guestEmails.join(","),
           startDateTime: selectedSlot.startDate,
           endDateTime: selectedSlot.endDate,
-          googleMeetLink: "", // Free events don't have meet links initially
+          googleMeetLink: "",
           comment: notes || "",
           googleEventId: "",
         });
@@ -370,7 +353,6 @@ export default function EventBookingPage({}: EventBookingPageProps) {
         navigate(`/webapp/booking-success?${successParams.toString()}`);
       }
     } catch (error) {
-      console.error("Booking creation error:", error);
       toast.error("Failed to create booking");
       window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error");
     } finally {
@@ -406,10 +388,8 @@ export default function EventBookingPage({}: EventBookingPageProps) {
       }
 
       if (eventData && eventData.price && eventData.price > 0) {
-        // Создаем payment и редиректим
         await createPaymentAndRedirect();
       } else {
-        // Бесплатное событие - создаем booking напрямую
         await submitBooking();
       }
       return;

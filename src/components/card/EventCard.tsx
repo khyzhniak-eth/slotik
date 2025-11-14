@@ -24,7 +24,6 @@ export default function EventCard({
   };
 
   const formatSelectedDateTime = () => {
-    // Если нет даты - возвращаем null (показываем диапазон событий)
     if (!selectedDate) return null;
 
     const formatDate = (date: Date) => {
@@ -36,12 +35,10 @@ export default function EventCard({
       });
     };
 
-    // Если есть дата, но нет времени - показываем только дату
     if (!selectedTime) {
       return formatDate(selectedDate);
     }
 
-    // Если есть и дата и время - показываем дату и время
     const formatTime = (isoString: string): string => {
       const date = new Date(isoString);
       return date.toLocaleTimeString("en-US", {

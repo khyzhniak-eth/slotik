@@ -73,15 +73,12 @@ export default function BookingDetailsDialog({
   };
 
   const formatGuestEmails = (guestEmail: string) => {
-    // Remove brackets if present and split by comma
     let emails = guestEmail;
     
-    // Remove [ and ] if they exist
     if (emails.startsWith('[') && emails.endsWith(']')) {
       emails = emails.slice(1, -1);
     }
     
-    // Split by comma and clean up
     return emails
       .split(',')
       .map(email => email.trim())
@@ -104,7 +101,6 @@ export default function BookingDetailsDialog({
         window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
         toast.success("Link copied to clipboard!");
       } catch (error) {
-        console.error("Failed to copy link:", error);
         toast.error("Failed to copy link");
       }
     }
